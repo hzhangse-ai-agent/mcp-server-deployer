@@ -1,0 +1,11 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: ai-route-llm-route
+  namespace: higress-system
+  labels:
+    higress.io/config-map-type: ai-route
+    higress.io/resource-definer: higress
+data:
+  data: >-
+    {"name":"llm-route","domains":["llm.your-domain.com"],"pathPredicate":{"matchType":"PRE","matchValue":"/v1","caseSensitive":false},"headerPredicates":[],"urlParamPredicates":[],"upstreams":[{"provider":"llm-provider","weight":100,"modelMapping":{"*":"YourModelName"}}],"modelPredicates":[],"authConfig":{"enabled":false,"allowedConsumers":[]},"fallbackConfig":{"enabled":false}}

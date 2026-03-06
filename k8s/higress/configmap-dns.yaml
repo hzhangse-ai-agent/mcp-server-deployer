@@ -1,0 +1,46 @@
+#mcp.your-domain.com
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: domain-mcp.your-domain.com
+  namespace: higress-system
+  labels:
+    higress.io/config-map-type: domain
+    higress.io/resource-definer: higress
+data:
+  domain: mcp.your-domain.com
+  enableHttps: "off"
+
+---
+
+#llm.your-domain.com
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: domain-llm.your-domain.com
+  namespace: higress-system
+  labels:
+    higress.io/config-map-type: domain
+    higress.io/resource-definer: higress
+data:
+  domain: llm.your-domain.com
+  enableHttps: "off"
+
+---
+#dashboard.your-domain.com
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: domain-dashboard.your-domain.com
+  namespace: higress-system
+  labels:
+    higress.io/config-map-type: domain
+    higress.io/resource-definer: higress
+data:
+  domain: dashboard.your-domain.com
+  enableHttps: "off"
+
+---
+
+

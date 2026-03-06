@@ -1,0 +1,189 @@
+apiVersion: extensions.higress.io/v1alpha1
+kind: WasmPlugin
+metadata:
+  annotations:
+    higress.io/comment: PLEASE DO NOT EDIT DIRECTLY. This resource is managed by Higress.
+    higress.io/wasm-plugin-description: Provide unified OpenAI API compatible interface
+      to call different AI service providers.
+    higress.io/wasm-plugin-icon: https://img.alicdn.com/imgextra/i1/O1CN018iKKih1iVx287RltL_!!6000000004419-2-tps-42-42.png
+    higress.io/wasm-plugin-title: AI Proxy
+  labels:
+    higress.io/internal: "true"
+    higress.io/resource-definer: higress
+    higress.io/wasm-plugin-built-in: "true"
+    higress.io/wasm-plugin-category: ai
+    higress.io/wasm-plugin-name: ai-proxy
+    higress.io/wasm-plugin-version: 1.0.0
+  name: ai-proxy.internal
+  namespace: higress-system
+spec:
+  defaultConfig:
+    providers:
+    - apiTokens:
+      - 4:-sk-demo-1234567890abcdef
+      failover:
+        enabled: false
+      id: llm-provider
+      openaiCustomUrl: http://your-llm-service-ip:port/v1/
+      openaiExtraCustomUrls: []
+      retryOnFailure:
+        enabled: false
+      type: openai
+  defaultConfigDisable: false
+  failStrategy: FAIL_OPEN
+  imagePullPolicy: UNSPECIFIED_POLICY
+  matchRules:
+  - config:
+      activeProviderId: llm-provider
+    configDisable: false
+    service:
+    - llm-provider.internal.static
+  - config:
+      activeProviderId: llm-provider
+    configDisable: false
+    service:
+    - llm-provider.internal.dns
+  phase: UNSPECIFIED_PHASE
+  priority: 100
+  url: oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/ai-proxy:2.0.0
+
+---
+apiVersion: extensions.higress.io/v1alpha1
+kind: WasmPlugin
+metadata:
+  annotations:
+    higress.io/wasm-plugin-description: Provides statistics of token usage, including
+      logs, monitoring, and alerts.
+    higress.io/wasm-plugin-icon: https://img.alicdn.com/imgextra/i1/O1CN018iKKih1iVx287RltL_!!6000000004419-2-tps-42-42.png
+    higress.io/wasm-plugin-title: AI Statistics
+  labels:
+    higress.io/resource-definer: higress
+    higress.io/wasm-plugin-built-in: "true"
+    higress.io/wasm-plugin-category: ai
+    higress.io/wasm-plugin-name: ai-statistics
+    higress.io/wasm-plugin-version: 1.0.0
+  name: ai-statistics-1.0.0
+  namespace: higress-system
+spec:
+  defaultConfigDisable: true
+  failStrategy: FAIL_OPEN
+  imagePullPolicy: UNSPECIFIED_POLICY
+  matchRules: []
+  phase: UNSPECIFIED_PHASE
+  priority: 900
+  url: oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/ai-statistics:2.0.0  
+
+---
+apiVersion: extensions.higress.io/v1alpha1
+kind: WasmPlugin
+metadata:
+  annotations:
+    higress.io/comment: PLEASE DO NOT EDIT DIRECTLY. This resource is managed by Higress.
+    higress.io/wasm-plugin-description: Authentication based on API Key.
+    higress.io/wasm-plugin-icon: https://img.alicdn.com/imgextra/i4/O1CN01BPFGlT1pGZ2VDLgaH_!!6000000005333-2-tps-42-42.png
+    higress.io/wasm-plugin-title: Key Auth
+  labels:
+    higress.io/internal: "true"
+    higress.io/resource-definer: higress
+    higress.io/wasm-plugin-built-in: "true"
+    higress.io/wasm-plugin-category: auth
+    higress.io/wasm-plugin-name: key-auth
+    higress.io/wasm-plugin-version: 1.0.0
+  name: key-auth.internal
+  namespace: higress-system
+spec:
+  defaultConfig:
+    allow: []
+    consumers: []
+    global_auth: false
+    keys:
+    - x-higress-dummy-key
+  defaultConfigDisable: false
+  failStrategy: FAIL_OPEN
+  imagePullPolicy: UNSPECIFIED_POLICY
+  matchRules:
+  - config: {}
+    configDisable: true
+    ingress:
+    - dashboard-test.your-domain.com
+  - config:
+      allow: []
+    configDisable: true
+    ingress:
+    - gateway.your-domain.com
+  - config:
+      allow: []
+    configDisable: true
+    ingress:
+    - mcp-server-mcp-deployer.internal
+  - config:
+      allow: []
+    configDisable: true
+    ingress:
+    - gitlab
+  phase: AUTHN
+  priority: 310
+  url: oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/key-auth:2.0.0
+
+---
+apiVersion: extensions.higress.io/v1alpha1
+kind: WasmPlugin
+metadata:
+  annotations:
+    higress.io/comment: PLEASE DO NOT EDIT DIRECTLY. This resource is managed by Higress.
+    higress.io/wasm-plugin-description: Implements the functionality of rule-based
+      model value mapping in the LLM protocol.
+    higress.io/wasm-plugin-icon: https://img.alicdn.com/imgextra/i1/O1CN018iKKih1iVx287RltL_!!6000000004419-2-tps-42-42.png
+    higress.io/wasm-plugin-title: AI Model Mapper
+  labels:
+    higress.io/internal: "true"
+    higress.io/resource-definer: higress
+    higress.io/wasm-plugin-built-in: "true"
+    higress.io/wasm-plugin-category: ai
+    higress.io/wasm-plugin-name: model-mapper
+    higress.io/wasm-plugin-version: 1.0.0
+  name: model-mapper.internal
+  namespace: higress-system
+spec:
+  defaultConfigDisable: true
+  failStrategy: FAIL_OPEN
+  imagePullPolicy: UNSPECIFIED_POLICY
+  matchRules: []
+  phase: AUTHN
+  priority: 800
+  url: oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/model-mapper:2.0.0
+
+
+---
+apiVersion: extensions.higress.io/v1alpha1
+kind: WasmPlugin
+metadata:
+  annotations:
+    higress.io/wasm-plugin-description: implement authentication feature based on
+      HTTP Basic Auth standard.
+    higress.io/wasm-plugin-icon: https://img.alicdn.com/imgextra/i4/O1CN01BPFGlT1pGZ2VDLgaH_!!6000000005333-2-tps-42-42.png
+    higress.io/wasm-plugin-title: Basic Auth
+  labels:
+    higress.io/resource-definer: higress
+    higress.io/wasm-plugin-built-in: "true"
+    higress.io/wasm-plugin-category: auth
+    higress.io/wasm-plugin-name: basic-auth
+    higress.io/wasm-plugin-version: 1.0.0
+  name: basic-auth-1.0.0
+  namespace: higress-system
+spec:
+  defaultConfigDisable: true
+  failStrategy: FAIL_OPEN
+  imagePullPolicy: UNSPECIFIED_POLICY
+  matchRules:
+  - config:
+      consumers:
+      - credential: admin:Bst@13579
+        name: user
+      global_auth: false
+    configDisable: true
+    ingress:
+    - ticketscreatedlastweek
+  phase: AUTHN
+  priority: 320
+  url: oci://higress-registry.cn-hangzhou.cr.aliyuncs.com/plugins/basic-auth:2.0.0

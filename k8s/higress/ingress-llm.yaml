@@ -1,0 +1,30 @@
+kind: Ingress
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: ai-route-llm-route.internal
+  namespace: higress-system
+  labels:
+    higress.io/domain_llm.your-domain.com: 'true'
+    higress.io/internal: 'true'
+    higress.io/resource-definer: higress
+  annotations:
+    higress.io/comment: PLEASE DO NOT EDIT DIRECTLY. This resource is managed by Higress.
+    higress.io/destination: llm-provider.internal.static:80
+    higress.io/ignore-path-case: 'true'
+spec:
+  ingressClassName: higress
+  rules:
+    - host: llm.your-domain.com
+      http:
+        paths:
+          - path: /v1
+            pathType: Prefix
+            backend:
+              resource:
+                apiGroup: networking.higress.io
+                kind: McpBridge
+                name: default
+
+---
+
+

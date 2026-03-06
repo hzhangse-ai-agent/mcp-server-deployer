@@ -1,0 +1,27 @@
+kind: Ingress
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: mcp-deployer
+  namespace: higress-system
+  labels:
+    higress.io/domain_mcp.your-domain.com: 'true'
+    higress.io/resource-definer: higress
+  annotations:
+    higress.io/destination: deployment-tool-service.your-namespace.svc.cluster.local:3000
+    higress.io/enable-rewrite: 'true'
+    higress.io/ignore-path-case: 'false'
+    higress.io/rewrite-path: /mcp
+spec:
+  ingressClassName: higress
+  rules:
+    - host: mcp.your-domain.com
+      http:
+        paths:
+          - path: /mcp-servers/deployer
+            pathType: Prefix
+            backend:
+              resource:
+                apiGroup: networking.higress.io
+                kind: McpBridge
+                name: default
+

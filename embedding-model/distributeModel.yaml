@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: model-distributor
+spec:
+  selector:
+    matchLabels:
+      app: model-distributor
+  template:
+    metadata:
+      labels:
+        app: model-distributor
+    spec:
+      containers:
+        - name: copy-once
+          image: your-registry.com/bge-base-model:v1.5
+          imagePullPolicy: Always  # 👈 关键：每次都从 registry 拉取
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              if [ ! -f /host-models/.done ]; then
+                cp -r /models/* /host-models/
+                touch /host-models/.done
+              fi
+              sleep infinity   # 保持运行，但只复制一次
+          volumeMounts:
+            - name: host-models
+              mountPath: /host-models
+      volumes:
+        - name: host-models
+          hostPath:
+            path: /mnt/models
+            type: DirectoryOrCreate
+      tolerations:
+        - operator: "Exists"

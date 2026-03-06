@@ -1,0 +1,12 @@
+[
+  {
+    "op": "add",
+    "path": "/spec/ports/-",
+    "value": {
+      "name": "tcp-6381",
+      "port": 6381,
+      "targetPort": 6381,
+      "protocol": "TCP"
+    }
+  }
+]

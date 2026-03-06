@@ -1,0 +1,1 @@
+sealos run your-registry.com/sealos/local-pv:v1.0-sealos --env action=install

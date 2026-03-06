@@ -1,0 +1,63 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "bashdb",
+      "request": "launch",
+      "name": "setup-bst-deployment-tools",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/setup.sh",
+      "args": [
+        "deploy-subproject",
+        "pm_mcp_server"
+      ],
+      "env": {}
+    },
+        {
+      "type": "bashdb",
+      "request": "launch",
+      "name": "redis-install",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/k8s/redis-stack/install.sh",
+      "args": [
+        ""
+      ],
+      "env": {}
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "bst-deployment-tools",
+      "program": "${workspaceFolder}/src/index.ts",
+      "args": [
+        "http"
+      ],
+      "preLaunchTask": "nvm-use",
+      "env": {
+        "HOST": "0.0.0.0",
+        "PORT": "3000"
+      },
+      "outFiles": [
+        "${workspaceFolder}/build/**/*.js"
+      ]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug with npx",
+      "runtimeArgs": [
+        "bst-deployment-tool",
+        "http"
+      ],
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "nvm-use",
+      "runtimeExecutable": "npx",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "NODE_ENV": "development"
+      }
+    }
+  ]
+}
